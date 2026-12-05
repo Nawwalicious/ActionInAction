@@ -1,0 +1,43 @@
+# YAML practice file for CP5401 Prac 3
+# A full-line comment in YAML
+
+# --- Scalar types ---
+integer: 42            # an in-line comment
+float: 42.0
+string: a text value   # no quotes needed, even with spaces
+boolean: true
+null value: null
+datetime: 1999-12-31T23:59:43.1Z
+
+# --- Quoting ---
+'single quotes': 'have ''one quote'' as the escape pattern'
+"double quotes": "have the \"backslash\" escape pattern"
+quoted number: "42"    # quotes force a string instead of an integer
+
+# --- Multi-line string (literal block) ---
+literal_block: |
+    Text blocks use four spaces as indentation. The entire
+    block is assigned to the key 'literal_block' and keeps
+    line breaks and empty lines.
+
+    The block continues until the next YAML element with the same
+    indentation as the literal block.
+
+# --- Maps (nested, two-space indentation) ---
+parent:
+  key1: value1
+  key2: value2
+  child:
+    key1: value1
+
+# --- Map in one line (JSON syntax) ---
+parent_json: {key1: value1, key2: value2, child: {key1: value1}}
+
+# --- Sequences (lists) ---
+sequence:
+  - item1
+  - item2
+  - item3
+
+# --- Sequence in one line (JSON syntax) ---
+sequence_json: [item1, item2, item3]
