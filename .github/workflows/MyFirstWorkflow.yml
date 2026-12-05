@@ -17,3 +17,5 @@ jobs:
         run: |
           echo "The repository ${{ github.repository }} contains the following files:"
           tree
+      - name: Convert YAML to JSON
+        run: yq -o=json yaml-practice.yml
