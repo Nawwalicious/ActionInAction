@@ -1,0 +1,58 @@
+# Prac 5 – demonstrates expressions, contexts, operators and functions
+name: Expressions Demo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/Expressions.yml'
+  workflow_dispatch:
+    inputs:
+      fail:
+        description: 'Make a step fail (to test failure())'
+        type: boolean
+        default: false
+
+env:
+  GREETING: Hello from env
+
+jobs:
+  contexts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read contexts
+        run: |
+          echo "Commit SHA:   ${{ github.sha }}"
+          echo "Event:        ${{ github.event_name }}"
+          echo "Branch ref:   ${{ github.ref }}"
+          echo "Runner OS:    ${{ runner.os }}"
+          echo "Env variable: ${{ env.GREETING }}"
+          echo "Index syntax: ${{ github['repository'] }}"
+
+      - name: Built-in functions
+        run: |
+          echo "contains:   ${{ contains('Hello world', 'llo') }}"
+          echo "startsWith: ${{ startsWith(github.ref, 'refs/heads/') }}"
+          echo "endsWith:   ${{ endsWith(github.repository, 'Action') }}"
+          echo "format:     ${{ format('Hello {0} {1} {2}', 'Mona', 'the', 'Octocat') }}"
+          echo "join:       ${{ join(fromJSON('["a","b","c"]'), '-') }}"
+
+      - name: Step that can fail
+        if: ${{ inputs.fail }}
+        run: exit 1
+
+      - name: The job has failed
+        if: ${{ failure() }}
+        run: echo "A previous step failed, so failure() is true"
+
+      - name: Always runs
+        if: ${{ always() }}
+        run: echo "always() runs even after a failure"
+
+  deploy:
+    needs: contexts
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying branch ${{ github.ref }}"
